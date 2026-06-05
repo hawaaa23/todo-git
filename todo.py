@@ -8,6 +8,17 @@ def add_task ( title : str) -> dict :
 def complete_task ( task_id : int) -> bool : 
  """ Marque une tache comme terminee . Retourne True si trouvee . """ 
 for task in tasks : 
- if task ["id"] == task_id : 
+ if task ["id"] == task_id: 
   task [" done "] = True 
-   
+return True
+return False
+
+
+
+def delete_task ( task_id : int) -> bool :
+  """ Supprime une tache par son ID. Retourne True si
+supprimee ."""
+global tasks
+initial_length = len( tasks )
+tasks = [t for t in tasks if t["id"] != task_id ]
+return len( tasks ) < initial_length
